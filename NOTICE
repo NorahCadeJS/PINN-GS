@@ -1,0 +1,15 @@
+PINN-GS includes or derives from the third-party software listed below. Each component
+remains under its own license.
+
+3D Gaussian Splatting (Inria and MPII), Gaussian-Splatting License, free for
+non-commercial, research and evaluation use only. See submodules/diff-gaussian-rasterization/LICENSE.md.
+  - submodules/diff-gaussian-rasterization, submodules/simple-knn
+  - Files carrying the "Copyright (C) 2023, Inria" header, including train.py,
+    arguments/, gaussian_renderer/, scene/ and parts of utils/
+
+WRF-GS / WRF-GS+ (Chaozheng Wen), MIT License. See third_party_licenses/WRF-GS_LICENSE.
+
+fused-ssim (Rahul Goel), MIT License. See submodules/fused-ssim/LICENSE.
+
+GLM (G-Truc Creation), bundled with diff-gaussian-rasterization under third_party/glm,
+under its own license files in that directory.

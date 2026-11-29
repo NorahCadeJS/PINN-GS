@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+*.so
+*.o
+
+# Models / checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# Data, logs, and results (not tracked in the code release)
+/data
+data_test200/
+logs/
+output/
+model_weight/
+/best_models
+
+# Images / binaries
+*.png
+*.jpg
+*.jpeg
+*.pptx
+
+# Editor / tooling
+.vscode/
+.claude/
+.DS_Store
+
+# Editor snapshots
+/.history/

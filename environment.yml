@@ -1,0 +1,32 @@
+name: wrfgsplus
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+  - nvidia
+dependencies:
+  - cuda-toolkit=12.1
+  - cuda-nvcc=12.1
+  - plyfile
+  - python=3.11
+  - pip=24.3.1
+  - pytorch=2.4.0=*cuda12.1*
+  - torchvision=0.19.0=*cu121*
+  - tqdm
+  - pytorch-cuda=12.1
+  - gxx_linux-64=12
+  - einops
+  - imageio
+  - matplotlib
+  - numpy
+  - pandas
+  - scipy
+  - scikit-image
+  - tensorboard
+  - pyyaml
+  - ninja
+  - setuptools
+  - wheel
+  - pip:
+    - opencv-python
+    - joblib

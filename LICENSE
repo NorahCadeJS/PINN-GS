@@ -1,0 +1,9 @@
+PINN-GS
+
+This code accompanies a short paper submitted to ACM/IEEE SenSys 2027. The license for
+the PINN-GS code will be announced when the paper is published. Until then, the
+authors reserve all rights to the PINN-GS code, and the code is shared for reference
+and review only.
+
+Third-party components included in this repository remain under their own licenses.
+See NOTICE.

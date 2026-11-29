@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#263238"/>
+    </marker>
+    <style>
+      .title { font: 700 31px Arial, sans-serif; fill: #12304a; }
+      .label { font: 700 20px Arial, sans-serif; fill: #12263a; }
+      .text { font: 16px Arial, sans-serif; fill: #203040; }
+      .small { font: 14px Arial, sans-serif; fill: #44515c; }
+      .input { fill: #fff7e8; stroke: #b36b00; stroke-width: 3; rx: 12; }
+      .calc { fill: #f7fbff; stroke: #1f5a85; stroke-width: 3; rx: 12; }
+      .loss { fill: #fff0f5; stroke: #b0175b; stroke-width: 3; rx: 12; }
+      .total { fill: #eef9f1; stroke: #2d8a4d; stroke-width: 3; rx: 12; }
+      .arrow { stroke: #263238; stroke-width: 3; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #7a8793; stroke-width: 2.5; stroke-dasharray: 8 7; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <text x="45" y="58" class="title">PINN Loss for Complex Helmholtz Field</text>
+
+  <rect x="55" y="110" width="235" height="120" class="input"/>
+  <text x="172" y="148" text-anchor="middle" class="label">Inputs</text>
+  <text x="172" y="178" text-anchor="middle" class="text">x, u_real, u_imag</text>
+  <text x="172" y="204" text-anchor="middle" class="text">mask m, source xs=t</text>
+
+  <rect x="385" y="90" width="255" height="150" class="calc"/>
+  <text x="512" y="128" text-anchor="middle" class="label">Autograd derivatives</text>
+  <text x="512" y="160" text-anchor="middle" class="text">grad u and Laplacian u</text>
+  <text x="512" y="187" text-anchor="middle" class="small">second-order derivatives</text>
+  <text x="512" y="210" text-anchor="middle" class="small">with respect to Gaussian centers</text>
+
+  <rect x="735" y="80" width="330" height="170" class="loss"/>
+  <text x="900" y="118" text-anchor="middle" class="label">PDE residual</text>
+  <text x="900" y="150" text-anchor="middle" class="text">R = Laplacian(u) + k^2 u</text>
+  <text x="900" y="178" text-anchor="middle" class="text">applied to real and imaginary parts</text>
+  <text x="900" y="208" text-anchor="middle" class="small">weighted by clamp(1-m, air_floor)</text>
+
+  <rect x="385" y="325" width="255" height="145" class="calc"/>
+  <text x="512" y="363" text-anchor="middle" class="label">Boundary subset</text>
+  <text x="512" y="395" text-anchor="middle" class="text">|m - 0.5| &lt; band</text>
+  <text x="512" y="422" text-anchor="middle" class="small">fallback: nearest top-k points</text>
+  <text x="512" y="445" text-anchor="middle" class="small">when no boundary is selected</text>
+
+  <rect x="735" y="325" width="330" height="145" class="loss"/>
+  <text x="900" y="363" text-anchor="middle" class="label">Boundary condition</text>
+  <text x="900" y="395" text-anchor="middle" class="text">Dirichlet: u = 0</text>
+  <text x="900" y="422" text-anchor="middle" class="small">encourages obstacle interfaces</text>
+  <text x="900" y="445" text-anchor="middle" class="small">to absorb or block the field</text>
+
+  <rect x="385" y="545" width="255" height="105" class="loss"/>
+  <text x="512" y="582" text-anchor="middle" class="label">Mask regularization</text>
+  <text x="512" y="612" text-anchor="middle" class="text">entropy + sparsity</text>
+  <text x="512" y="636" text-anchor="middle" class="small">pushes m toward binary geometry</text>
+
+  <rect x="735" y="545" width="330" height="105" class="total"/>
+  <text x="900" y="582" text-anchor="middle" class="label">Weighted PINN objective</text>
+  <text x="900" y="612" text-anchor="middle" class="text">w(t) [ L_PDE + L_BC + L_mask ]</text>
+  <text x="900" y="636" text-anchor="middle" class="small">warmup, and BLE-specific decay</text>
+
+  <path d="M290 160 L385 160" class="arrow"/>
+  <path d="M640 165 L735 165" class="arrow"/>
+  <path d="M290 200 C340 270 360 330 385 390" class="dash"/>
+  <path d="M640 397 L735 397" class="arrow"/>
+  <path d="M290 205 C350 425 365 550 385 598" class="dash"/>
+  <path d="M1065 165 C1125 210 1130 520 1065 592" class="arrow"/>
+  <path d="M1065 397 C1115 440 1110 540 1065 595" class="arrow"/>
+  <path d="M640 598 L735 598" class="arrow"/>
+
+  <text x="56" y="690" class="small">The current implementation logs each component to TensorBoard, including PDE loss, boundary loss, air weight, mask entropy, and the gradient norm induced by the weighted PINN term.</text>
+</svg>
