@@ -19,7 +19,7 @@ Supply a dataset directory with its published train and test indices. Data and t
 
 | Dataset | Files | One row of each index file |
 | --- | --- | --- |
-| BLE | `tx_pos.csv`, `gateway_position.yml`, `gateway_rssi.csv`, `train_index.txt`, `test_index.txt` | Zero-based transmitter row and gateway column |
+| Wifi-RSSI | `tx_pos.csv`, `gateway_position.yml`, `gateway_rssi.csv`, `train_index.txt`, `test_index.txt` | Zero-based transmitter row and gateway column |
 | RFID | `tx_pos.csv`, `gateway_info.yml`, `spectrum/*.png`, `train_index.txt`, `test_index.txt` | One-based transmitter row, using the PNG filename stem including any leading zeros |
 
 Training checks the indices for duplicate IDs and train/test overlap. Supply the original split files when either file is missing or malformed.
