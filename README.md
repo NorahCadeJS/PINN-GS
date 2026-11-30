@@ -24,7 +24,7 @@ Supply a dataset directory with its published train and test indices. Data and t
 
 Training checks the indices for duplicate IDs and train/test overlap. Supply the original split files when either file is missing or malformed.
 
-The indoor RSSI datasets (Room 1 and Room 2, 2.4 GHz and 5 GHz) come from GAI-NeRF ([arXiv:2604.11983](https://arxiv.org/abs/2604.11983)) and are available on [Hugging Face](https://huggingface.co/datasets/NorahCS/GAT-series_Dataset).
+The indoor RSSI datasets (Room 1 and Room 2, 2.4 GHz and 5 GHz) come from GAI-NeRF ([Paper](https://ieeexplore.ieee.org/abstract/document/11571298?casa_token=smDaSBSOK-oAAAAA:1_n3KxnLJqUARq8ewEmtuD2-nFLAbz-BMCBi9pJHePsb45DTYHvaORqAqGif8ksSUhU3sS8HGcQ)) and are available on [Hugging Face](https://huggingface.co/datasets/NorahCS/GAT-series_Dataset).
 
 ## Training and evaluation
 
