@@ -49,13 +49,7 @@ python train.py --dataset_type ble --datadir data/room/BLE-2.4G \
 
 The official test is evaluated once, at the locked final step. The result JSON records the split, seed, sample counts and per-step metrics. BLE reports the median absolute RSSI error (MedAE, dB). RFID reports the median of the per-spectrum SSIM scores.
 
-## Verification
 
-Run the split checks and the RFID far-field test from the repository root. The far-field test needs CUDA. It trains twice and reverses the validation order before the far-field calibration.
-
-```sh
-python -m unittest discover -s tests -v
-```
 
 ## License
 
