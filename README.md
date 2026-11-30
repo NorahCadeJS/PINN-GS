@@ -1,4 +1,4 @@
-# PINN-GS
+# Sensys 2027 Short Paper: Rendering the Field, Obeying the Physics: Scene-Aware 3D Gaussian Splatting for Wireless Radiation Fields
 
 PINN-GS reconstructs wireless radiation fields with 3D Gaussian splatting and a scene-aware Helmholtz physics branch. A shared backbone feeds the Gaussian rendering branch and the physics branch. The physics branch predicts a wave field and a soft air/obstacle mask, and is used only during training. The training entry point supports BLE RSSI and RFID spatial spectra.
 
