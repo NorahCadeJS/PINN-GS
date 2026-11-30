@@ -24,6 +24,8 @@ Supply a dataset directory with its published train and test indices. Data and t
 
 Training checks the indices for duplicate IDs and train/test overlap. Supply the original split files when either file is missing or malformed.
 
+The indoor RSSI datasets (Room 1 and Room 2, 2.4 GHz and 5 GHz) come from GAI-NeRF ([arXiv:2604.11983](https://arxiv.org/abs/2604.11983)) and are available on [Hugging Face](https://huggingface.co/datasets/NorahCS/GAT-series_Dataset).
+
 ## Training and evaluation
 
 `train.py` always trains the full PINN-GS model. The data loss is L2 for BLE, and L2 plus a structural-similarity term for RFID spectra (`--lambda_dssim`, default 0.7). RFID uses the far-field form of the physics branch, because the spectra are measured far from the tags.
